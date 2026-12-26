@@ -7,6 +7,7 @@ defined('C5_EXECUTE') or die('Access Denied.');
 use Concrete\Core\Block\BlockType\BlockType;
 use Concrete\Core\Database\Connection\Connection;
 use Concrete\Core\Page\Page;
+use Concrete\Core\Entity\Package as PackageEntity;
 use Concrete\Core\Package\Package;
 use Concrete\Core\Page\Single as SinglePage;
 use Concrete\Core\Support\Facade\Events;
@@ -25,7 +26,7 @@ class Controller extends Package
 {
     protected $pkgHandle = 'lasso_crm';
     protected $appVersionRequired = '9.0.0';
-    protected $pkgVersion = '3.0.1';
+    protected $pkgVersion = '3.0.2';
     protected $phpVersionRequired = '8.0.0';
 
     protected $pkgAutoloaderRegistries = [
@@ -128,7 +129,10 @@ class Controller extends Package
         $this->installContent($this);
     }
 
-    private function installContent(Package $pkg): void
+    /**
+     * @param Package|PackageEntity $pkg Concrete 9 passes the entity from install(), the controller from upgrade()
+     */
+    private function installContent($pkg): void
     {
         foreach ($this->blockHandles as $handle) {
             $bt = BlockType::getByHandle($handle);
@@ -140,7 +144,10 @@ class Controller extends Package
         $this->installSinglePages($pkg);
     }
 
-    private function installSinglePages(Package $pkg): void
+    /**
+     * @param Package|PackageEntity $pkg
+     */
+    private function installSinglePages($pkg): void
     {
         $pages = [
             '/dashboard/lasso_crm' => t('Lasso CRM'),
@@ -162,7 +169,7 @@ class Controller extends Package
     {
         /** @var Connection $db */
         $db = $this->getApplication()->make(Connection::class);
-        $schemaManager = $db->createSchemaManager();
+        $schemaManager = $this->schemaManager($db);
 
         if ($schemaManager->tablesExist(['btLMSBlockContent']) && !$schemaManager->tablesExist(['btLassoForms'])) {
             $schemaManager->renameTable('btLMSBlockContent', 'btLassoForms');
@@ -178,7 +185,7 @@ class Controller extends Package
 
         /** @var Connection $db */
         $db = $this->getApplication()->make(Connection::class);
-        $schemaManager = $db->createSchemaManager();
+        $schemaManager = $this->schemaManager($db);
         if (!$schemaManager->tablesExist(['btLassoForms'])) {
             return;
         }
@@ -197,5 +204,15 @@ class Controller extends Package
         if (is_string($key) && trim($key) !== '') {
             $config->save([ConnectionConfig::KEY_API_KEY => trim($key)]);
         }
+    }
+
+    /**
+     * Concrete 9 ships Doctrine DBAL 2.13 (getSchemaManager); DBAL 3+ renamed it createSchemaManager.
+     *
+     * @return \Doctrine\DBAL\Schema\AbstractSchemaManager
+     */
+    private function schemaManager(Connection $db)
+    {
+        return method_exists($db, 'createSchemaManager') ? $db->createSchemaManager() : $db->getSchemaManager();
     }
 }
