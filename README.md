@@ -1,6 +1,6 @@
 # Lasso CRM for Concrete CMS
 
-**v3.0.1** — Concrete CMS 9 package for [Lasso CRM](https://www.lassocrm.com/): lead forms, inventory, appointments, website tracking, and Dashboard administration.
+**v3.0.3** — Concrete CMS 9 package for [Lasso CRM](https://www.lassocrm.com/): lead forms, inventory, appointments, website tracking, and Dashboard administration.
 
 Portfolio listing: [robmcd.name/work/concrete-cms](https://robmcd.name/work/concrete-cms)
 
@@ -48,6 +48,12 @@ Injects Lasso Analytics v2 (`pageView` + `patchRegistrationForms`). Prefer enabl
 
 Earlier releases were lead-form focused. **3.0.1** ships the full package: Dashboard settings + Test Connection, Form, Inventory, Appointments, Website Tracking, and shared/per-block API keys.
 
+## Spam protection
+
+The lead form and the appointment form always show and check the site's active captcha (**Dashboard → System & Settings → Permissions → Captcha**); nothing is sent to Lasso without it. Any captcha installed in Concrete works, Cloudflare Turnstile included. Concrete's built-in picture captcha keeps one code per visitor, so don't put two of these forms on one page with it.
+
+Test: `php tests/captcha.php`
+
 ## Package structure
 
 ```
@@ -63,6 +69,7 @@ packages/lasso_crm/
 │   ├── Data/UsStates.php
 │   ├── Lasso/
 │   │   ├── ApiClient.php
+│   │   ├── CaptchaCheck.php
 │   │   ├── ConnectionConfig.php
 │   │   ├── QuestionAnswerParser.php
 │   │   ├── RegistrantClient.php

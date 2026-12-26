@@ -10,6 +10,7 @@ use Concrete\Core\Http\Request;
 use Concrete\Core\Validation\CSRF\Token;
 use Concrete\Package\LassoCrm\Data\UsStates;
 use Concrete\Package\LassoCrm\Lasso\ApiClient;
+use Concrete\Package\LassoCrm\Lasso\CaptchaCheck;
 use Concrete\Package\LassoCrm\Lasso\ConnectionConfig;
 use Concrete\Package\LassoCrm\Lasso\QuestionAnswerParser;
 use Concrete\Package\LassoCrm\Lasso\RegistrantPayloadBuilder;
@@ -155,6 +156,7 @@ class Controller extends BlockController
         /** @var SubmissionValidator $validator */
         $validator = $this->app->make(SubmissionValidator::class);
         $errors = $validator->validate($data);
+        $this->app->make(CaptchaCheck::class)->validate($errors);
 
         if ($errors->has()) {
             $this->set('errors', $errors);

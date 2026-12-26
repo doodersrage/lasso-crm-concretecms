@@ -9,6 +9,7 @@ use Concrete\Core\Error\ErrorList\ErrorList;
 use Concrete\Core\Http\Request;
 use Concrete\Core\Validation\CSRF\Token;
 use Concrete\Package\LassoCrm\Lasso\ApiClient;
+use Concrete\Package\LassoCrm\Lasso\CaptchaCheck;
 use Concrete\Package\LassoCrm\Lasso\ConnectionConfig;
 use Concrete\Package\LassoCrm\Lasso\RegistrantPayloadBuilder;
 use Concrete\Package\LassoCrm\Lasso\SubmissionValidator;
@@ -160,6 +161,7 @@ class Controller extends BlockController
         if ($data['preferredDate'] === '') {
             $errors->add(t('Preferred date is required.'));
         }
+        $this->app->make(CaptchaCheck::class)->validate($errors);
 
         if ($errors->has()) {
             $this->set('errors', $errors);

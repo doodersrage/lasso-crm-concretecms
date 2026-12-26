@@ -93,6 +93,8 @@ $showForm = in_array($mode, ['inquiry', 'both'], true);
                     <textarea class="form-control" name="comments" id="comments" rows="4"><?= $value('comments') ?></textarea>
                 </fieldset>
 
+                <?= app(\Concrete\Package\LassoCrm\Lasso\CaptchaCheck::class)->render() ?>
+
                 <button class="btn btn-primary" type="submit"><?= t('Request Appointment') ?></button>
             </form>
         <?php } ?>

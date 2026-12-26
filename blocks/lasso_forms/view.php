@@ -89,6 +89,8 @@ $value = static function (string $key) use ($formData): string {
                 <textarea class="form-control" name="comments" id="comments" rows="4"><?= $value('comments') ?></textarea>
             </fieldset>
 
+            <?= app(\Concrete\Package\LassoCrm\Lasso\CaptchaCheck::class)->render() ?>
+
             <button class="btn btn-primary" type="submit"><?= t('Submit') ?></button>
             <input type="hidden" name="websiteTracking" id="lassoWebsiteTracking" value="">
         </form>

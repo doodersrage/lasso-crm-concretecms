@@ -26,7 +26,7 @@ class Controller extends Package
 {
     protected $pkgHandle = 'lasso_crm';
     protected $appVersionRequired = '9.0.0';
-    protected $pkgVersion = '3.0.2';
+    protected $pkgVersion = '3.0.3';
     protected $phpVersionRequired = '8.0.0';
 
     protected $pkgAutoloaderRegistries = [
